@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/Home.vue';
+import { DAFTAR_FRONT_BASE_URL } from '../../config';
 
 import keycloak from "@/services/keycloak.ts";
 import Admin from "@/components/backoffice/Admin.vue";
@@ -16,7 +17,7 @@ const routes = [
         path: '/articles',
         name: 'Daftar Front',
         beforeEnter() {
-            window.location.href = "https://bluedaftar.com";
+            window.location.href = DAFTAR_FRONT_BASE_URL;
         },
         meta: {
             title: 'Daftar - Front',
@@ -35,9 +36,7 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
     if (to.meta.requiresAuth && !keycloak.authenticated) {
-        keycloak.login().then(r => {
-            console.log("Login success", r);
-        });
+        keycloak.login();
     } else {
         next();
     }
