@@ -17,8 +17,8 @@ keycloak.onReady = (authenticated) => {
     console.log("Keycloak ready:", authenticated);
 };
 
-keycloak.onAuthError = (errorData) => {
-    console.error("Keycloak auth error:", errorData);
+keycloak.onAuthError = () => {
+    console.error("Keycloak auth error");
 };
 
 keycloak.onAuthLogout = () => {
@@ -36,15 +36,13 @@ keycloak.onTokenExpired = () => {
 keycloak.init({
     onLoad: "login-required",
     checkLoginIframe: false,
-    enableLogging: true,
+    enableLogging: false,
 }).then((authenticated) => {
 
     if (!authenticated) {
         console.error("User not authenticated");
         return;
     }
-
-    console.log("Authenticated!", keycloak.token);
 
     const app = createApp(BackDoor)
         .use(router)
@@ -53,8 +51,8 @@ keycloak.init({
 
     app.config.globalProperties.$keycloak = keycloak;
     app.mount("#app");
-}).catch((err) => {
-    console.error("Keycloak initialization error:", err);
+}).catch(() => {
+    console.error("Keycloak initialization error");
 });
 
 const appTheme = localStorage.getItem('theme');

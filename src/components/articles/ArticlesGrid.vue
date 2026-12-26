@@ -21,40 +21,33 @@ export default {
 	methods: {
 		// Filter articles by category
 		filterByCategory(category) {
-			console.log("Filter by Category "+category);
 			this.filters.category = category;
 			this.filter();
 		},
 		filterByYear(year) {
-			console.log("Filter by Year "+year);
 			this.filters.year = year;
 			this.filter();
 		},
 		filterByCountry(country) {
-			console.log("Filter by Country "+country);
 			this.filters.country = country;
 			this.filter();
 		},
 		// Filter articles by title search
-		filterByTitle(titleSearch) {
+		filterByTitle() {
 			// let article = new RegExp(this.searchArticle, 'i');
 			// return this.articles.filter((el) => el.title.match(article));
-			console.log("Filter by Title " + titleSearch);
 			this.filters.filmTitle = this.titleSearch;
 			this.filter();
 		},
 		filter() {
-			console.log("Filter "+this.filters);
 			axios
 				.post(DAFTAR_BACK_BASE_URL + '/v1/articles/overviews', this.filters)
 				.then(response => {
 					this.articles = response.data;
-					console.log("Search result: " + this.articles.length + " items");
 			})
 		}
 	},
 	mounted() {
-    console.log("URL " + DAFTAR_BACK_BASE_URL);
 		feather.replace();
 	}
 };

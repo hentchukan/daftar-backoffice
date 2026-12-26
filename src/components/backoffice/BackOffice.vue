@@ -27,8 +27,6 @@ export default {
         this.resetData()
       } else if (this.status === 'error') {
         this.status = 'draft'
-      } else {
-        console.log("Handle toast close")
       }
     },
     submitData() {
@@ -56,7 +54,6 @@ export default {
       if (this.posterFile) {
         formData.append('posterImage', this.posterFile);
       }
-      console.log("Film Rating "+ articleDTO.rating);
       // Send FormData using axios
       axios.post(DAFTAR_BACK_BASE_URL + '/v1/articles', formData, {
         headers: {
@@ -95,36 +92,28 @@ export default {
       window.location.reload();
     },
     getFilmInfoYear(filmInfoYear) {
-      console.log("Film date "+filmInfoYear);
       this.filmInfo.year = filmInfoYear;
       toast.success(this.filmInfo.year + " has been saved successfully", this.toastOptions());
     },
     getFilmInfoTitles(filmInfoTitles) {
-      console.log("Film title "+filmInfoTitles);
       this.filmInfo.title = filmInfoTitles;
     },
     getFilmInfoDirectors(filmInfoDirectors) {
-      console.log("Film directors "+filmInfoDirectors);
       this.filmInfo.directors = filmInfoDirectors;
     },
     getFilmInfoStars(filmInfoStars) {
-      console.log("Film starring "+filmInfoStars);
       this.filmInfo.stars = filmInfoStars;
     },
     getFilmInfoCountries(filmInfoCountries) {
-      console.log("Film countries "+filmInfoCountries);
       this.filmInfo.countries = filmInfoCountries;
     },
     getFilmInfoGenres(filmInfoGenres) {
-      console.log("Film countries "+filmInfoGenres);
       this.filmInfo.genres = filmInfoGenres;
     },
     getArticleTitle(articleTitle) {
-      console.log("Article title "+articleTitle);
       this.articleTitle = articleTitle;
     },
     getFilmInfoSummary(filmInfoSummary) {
-      console.log("Film Summary "+filmInfoSummary);
       this.filmInfo.filmSummary = filmInfoSummary;
     },
     getFilmCover(filmCover) {
@@ -136,7 +125,6 @@ export default {
         let nameParts = filmCover.name.split('.')
         this.filmInfo.cover = nameParts[0] + "-cover." + nameParts[1]
       }
-      console.log("Film cover {}, {}, {}"+/*this.$refs.filmInfoBar.coverFile*/ filmCover, this.coverFile, this.coverFile.name );
     },
     getFilmPoster(filmPoster) {
       if (filmPoster === undefined) {
@@ -147,14 +135,11 @@ export default {
         let nameParts = filmPoster.name.split('.')
         this.filmInfo.poster = nameParts[0] + "-poster." + nameParts[1]
       }
-      console.log("Film poster {}, {}, {}"+/*this.$refs.filmInfoBar.posterFile*/filmPoster, this.posterFile, this.posterFile.name);
     },
     getArticleDate(articleDate) {
-      console.log("Article date "+this.articleDate);
       this.articleDate = articleDate;
     },
     getRating(ratingEvent) {
-      console.log("Rating "+ratingEvent);
       this.rating = ratingEvent;
     }
   },

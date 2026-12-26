@@ -67,10 +67,8 @@ export default {
       this.coverFile = event.target.files[0]
       let nameParts = event.target.files[0].name.split('.')
       this.filmCover = nameParts[0] + "-cover." + nameParts[1]
-      console.log("uploaded file " + this.filmCover)
       this.uploadFile({"filename": this.filmCover, "image": this.coverFile}, (response) => {
         this.coverPath = response.data
-        console.log("passing done " + this.coverPath)
         this.$emit('fireFilmCover', this.coverFile)
       })
     },
@@ -78,10 +76,8 @@ export default {
       this.posterFile = event.target.files[0]
       let nameParts = event.target.files[0].name.split('.')
       this.filmPoster = nameParts[0] + "-poster." + nameParts[1]
-      console.log("uploaded file " + this.filmPoster)
       this.uploadFile({"filename": this.filmPoster, "image": this.posterFile}, (response) => {
         this.posterPath = response.data
-        console.log("passing done " + this.posterPath)
         this.$emit('fireFilmPoster', this.posterFile)
       })
 
@@ -102,7 +98,6 @@ export default {
     },
     rateThis($event) {
       this.starRating = $event;
-      console.log($event / 2)
       this.$emit('fireFilmRating', $event / 2);
     },
     reset() {
@@ -119,7 +114,6 @@ export default {
       this.posterFile = {};
     },
     isPosterFileReceived() {
-      console.log("Poster file received " + this.posterFile + "  this.posterFile.files " + this.posterFile.files)
       return this.posterFile && this.posterFile.files && this.posterFile.files.length > 0;
     },
     isCoverFileReceived() {
@@ -132,10 +126,9 @@ export default {
           'Content-Type': 'multipart/form-data'
         }
       }).then(response => {
-        console.log("Poster file uploaded successfully " + response.data)
         callback(response)
-      }).catch(error => {
-        console.log("Error uploading poster file " + error)
+      }).catch(() => {
+        console.error("Media upload failed")
       });
     }
   }
@@ -259,7 +252,7 @@ export default {
     </div>
 
     <div :class="[this.$refs.coverFile && this.$refs.coverFile.files.length === 0 ? 'red-bordered' : 'green-bordered']">
-      <button :class="['btn', 'btn-info']" @click="this.$refs.coverFile.click() || console.log(this.$refs.coverFile.files.length === 0)">غِلافُ الفِلم</button>
+      <button :class="['btn', 'btn-info']" @click="this.$refs.coverFile.click()">غِلافُ الفِلم</button>
       <input
               @change="uploadCoverFile"
               :class=[this.setTitleClass()] style="width: 27rem; display: none"
